@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;850;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top left, #0d1637 0%, #050917 40%, #03050f 100%);
+  background-color: #050917;
+  background-attachment: fixed;
+  color: #f8fafc;
+}
+
+/* Custom cybernetic visual elements */
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.glow-blue {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.22);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.22);
+}
+
+.cyber-card {
+  background: rgba(10, 18, 44, 0.65);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cyber-card:hover {
+  border-color: rgba(99, 102, 241, 0.65);
+  box-shadow: 0px 12px 40px rgba(99, 102, 241, 0.15);
+  background: rgba(13, 23, 58, 0.8);
+}
+
+/* Custom fade entrance style animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+
+/* Scrollbar aesthetic customization for directories grids */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* Special printing configuration overrides to produce real-life documents reports */
+@media print {
+  header, aside, footer, #toggle-sidebar-btn, #show-student-reg-form-btn, #toggle-add-doc-btn, form, input, select {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    width: 100% !important;
+    font-size: 11pt !important;
+  }
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  tr, td, th {
+    page-break-inside: avoid !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Premium Animated Background & Subtle Glow Effects for Web Atmosphere */
+@keyframes bgPanZoom {
+  0% {
+    transform: scale(1.05) translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.09) translate(1.5%, -1.5%) rotate(0.4deg);
+  }
+  50% {
+    transform: scale(1.12) translate(-1%, 2%) rotate(-0.4deg);
+  }
+  75% {
+    transform: scale(1.09) translate(-2%, -1%) rotate(0.2deg);
+  }
+  100% {
+    transform: scale(1.05) translate(0px, 0px) rotate(0deg);
+  }
+}
+
+@keyframes slowPulseGlow {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(1) translate(0px, 0px);
+  }
+  33% {
+    opacity: 0.38;
+    transform: scale(1.18) translate(3%, -3%);
+  }
+  66% {
+    opacity: 0.28;
+    transform: scale(0.9) translate(-3%, 2%);
+  }
+}
+
+@keyframes lightSwayGlow {
+  0%, 100% {
+    opacity: 0.15;
+    background-position: 0% 50%;
+  }
+  50% {
+    opacity: 0.35;
+    background-position: 100% 50%;
+  }
+}
+
+.animate-bg-pan-zoom {
+  animation: bgPanZoom 40s ease-in-out infinite;
+}
+
+.animate-slow-pulse-glow {
+  animation: slowPulseGlow 18s ease-in-out infinite;
+}
+
+.animate-light-sway-glow {
+  animation: lightSwayGlow 14s ease-in-out infinite;
+}
+
+/* ========================================== */
+/* Premium Animated Neon Stroke Border System */
+/* ========================================== */
+@keyframes neonBorderFlow {
+  0%, 100% {
+    border-color: rgba(6, 182, 212, 0.9) !important;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.45), inset 0 0 3px rgba(6, 182, 212, 0.15) !important;
+  }
+  25% {
+    border-color: rgba(59, 130, 246, 0.9) !important;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.55), inset 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  }
+  50% {
+    border-color: rgba(168, 85, 247, 0.9) !important;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.45), inset 0 0 3px rgba(168, 85, 247, 0.15) !important;
+  }
+  75% {
+    border-color: rgba(236, 72, 153, 0.9) !important;
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.55), inset 0 0 3px rgba(236, 72, 153, 0.15) !important;
+  }
+}
+
+/* Apply neon stroke glow dynamically to all current and future card boxes when active */
+.neon-active .neon-box,
+.neon-active .cyber-card,
+.neon-active div[class*="rounded-"][class*="border"]:not(input):not(button):not(span):not(a):not(iframe),
+.neon-active div[class*="rounded-"][class*="border-"]:not(input):not(button):not(span):not(a):not(iframe) {
+  animation: neonBorderFlow 6s linear infinite !important;
+  border-width: 1.5px !important;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
